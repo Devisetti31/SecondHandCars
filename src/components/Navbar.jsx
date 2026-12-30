@@ -15,6 +15,8 @@ import { useMarketplace } from '../context/MarketplaceContext';
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/buy-cars', label: 'Buy Cars' },
+  { to: '/sell-car', label: 'Sell Your Car', shortLabel: 'Sell Car' },
+  { to: '/emi-calculator', label: 'EMI Calculator', shortLabel: 'EMI' },
   { to: '/brands', label: 'Brands', hasDropdown: true },
   { to: '/compare', label: 'Compare' },
   { to: '/about', label: 'About' },
@@ -60,7 +62,7 @@ export default function Navbar() {
         </Link>
 
         {/* Primary navigation */}
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-5 shrink-0">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-3.5 xl:gap-5 shrink-0">
           {NAV_LINKS.map((item) => {
             if (item.hasDropdown) {
               return (
@@ -126,7 +128,16 @@ export default function Navbar() {
                   }`
                 }
               >
-                <span>{item.label}</span>
+                <span>
+                  {item.shortLabel ? (
+                    <>
+                      <span className="xl:hidden">{item.shortLabel}</span>
+                      <span className="hidden xl:inline">{item.label}</span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
+                </span>
                 {item.to === '/compare' && compareCount > 0 ? (
                   <span className="text-xs font-semibold text-[#2563EB] tabular-nums">
                     ({compareCount})
@@ -142,7 +153,7 @@ export default function Navbar() {
           <form
             onSubmit={handleSearch}
             role="search"
-            className="hidden sm:flex items-center relative w-full max-w-[205px] xl:max-w-[240px]"
+            className="hidden sm:flex items-center relative w-full max-w-[160px] xl:max-w-[205px]"
           >
             <Search
               className="pointer-events-none absolute left-3 h-4 w-4 text-[#64748B]"
@@ -255,6 +266,19 @@ export default function Navbar() {
                 <span className="text-xs font-semibold text-[#64748B] tabular-nums">
                   {wishlistCount}
                 </span>
+              </NavLink>
+
+              <NavLink
+                to="/my-test-drives"
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-[10px] px-3 py-3 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#EFF6FF] text-[#2563EB]'
+                      : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#123B70]'
+                  }`
+                }
+              >
+                <span>My Test Drive Requests</span>
               </NavLink>
 
               <button

@@ -336,3 +336,43 @@
   animation: heroFloatGentle 7.5s ease-in-out 0.7s infinite;
 }
 
+/* Royal Blue EMI Range Slider */
+.emi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #BFDBFE, #CBD5E1);
+  outline: none;
+  cursor: pointer;
+}
+
+.emi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563EB;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(18, 59, 112, 0.28);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.emi-slider::-webkit-slider-thumb:hover {
+  background: #1D4ED8;
+  transform: scale(1.1);
+}
+
+.emi-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563EB;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(18, 59, 112, 0.28);
+  cursor: pointer;
+}
+
+

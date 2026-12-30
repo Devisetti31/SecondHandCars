@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useParams, useLocation, Link } from 'react-router-dom';
 import {
   GitCompareArrows,
   Check,
@@ -7,10 +7,19 @@ import {
   MessageCircle,
   ShieldCheck,
   ShoppingCart,
+  CalendarDays,
+  ClipboardCheck,
+  Rotate3d,
+  Images,
+  Calculator,
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import Breadcrumb from '../components/Breadcrumb';
 import CarGallery from '../components/CarGallery';
+import Car360Viewer from '../components/CarViewer/Car360Viewer';
+import InspectionReport from '../components/Inspection/InspectionReport';
+import EMICalculator from '../components/EMI/EMICalculator';
+import TestDriveForm from '../components/TestDrive/TestDriveForm';
 import ContactSeller from '../components/ContactSeller';
 import WishlistButton from '../components/WishlistButton';
 import CarGrid from '../components/CarGrid';
@@ -20,6 +29,7 @@ import { buildTelUrl, buildWhatsAppUrl } from '../utils/whatsappMessage';
 
 export default function CarDetails() {
   const { id } = useParams();
+  const location = useLocation();
   const {
     cars,
     carsById,
@@ -29,7 +39,11 @@ export default function CarDetails() {
     handleToggleCart,
     openCart,
     recordView,
+    addTestDriveRequest,
+    showToast,
   } = useMarketplace();
+
+  const [viewerMode, setViewerMode] = useState('gallery'); // 'gallery' | '360'
 
   const car = carsById[id];
 
@@ -38,6 +52,23 @@ export default function CarDetails() {
       recordView(car.id);
     }
   }, [car?.id, recordView]);
+
+  // Handle deep links like /cars/am-105#viewer, #inspection, #test-drive, #emi-calculator
+  useEffect(() => {
+    const hash = location.hash;
+    if (!hash) return undefined;
+    if (hash === '#viewer') {
+      setViewerMode('360');
+    }
+    const targetId = hash.slice(1);
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [location.hash, id]);
 
   const similarCars = useMemo(() => getSimilarCars(car, cars, 3), [car, cars]);
 
@@ -80,6 +111,19 @@ export default function CarDetails() {
     { label: 'Vehicle Condition', value: car.condition },
   ];
 
+  const scrollToSection = (sectionId, switch360 = false) => {
+    if (switch360) setViewerMode('360');
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
+  };
+
+  const handleBookTestDrive = (data) => {
+    const created = addTestDriveRequest(data);
+    showToast(`Demo test drive request saved (${created.reference}).`, 'success');
+    return created;
+  };
+
   const ActionModule = () => (
     <div className="mt-4 space-y-2">
       <button
@@ -115,6 +159,44 @@ export default function CarDetails() {
           <span>{comparing ? 'Comparing' : 'Compare'}</span>
         </button>
       </div>
+
+      {/* Quick Feature Links */}
+      <div className="grid grid-cols-1 gap-1.5 border-t border-[#CBD5E1]/60 pt-3">
+        <button
+          type="button"
+          onClick={() => scrollToSection('test-drive')}
+          className="btn-outline h-9 w-full px-3 text-xs cursor-pointer"
+        >
+          <CalendarDays className="h-3.5 w-3.5" />
+          <span>Book Test Drive</span>
+        </button>
+        <div className="grid grid-cols-2 gap-1.5">
+          <button
+            type="button"
+            onClick={() => scrollToSection('inspection')}
+            className="btn-secondary h-9 px-2.5 text-xs cursor-pointer"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" />
+            <span>Inspection</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('viewer', true)}
+            className="btn-secondary h-9 px-2.5 text-xs cursor-pointer"
+          >
+            <Rotate3d className="h-3.5 w-3.5" />
+            <span>360° View</span>
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={() => scrollToSection('emi-calculator')}
+          className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-[10px] text-xs font-semibold text-[#2563EB] hover:bg-[#EFF6FF] cursor-pointer"
+        >
+          <Calculator className="h-3.5 w-3.5" />
+          <span>Estimate EMI</span>
+        </button>
+      </div>
     </div>
   );
 
@@ -131,7 +213,49 @@ export default function CarDetails() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] items-start">
         {/* Main Column */}
         <div className="space-y-6 min-w-0">
-          <CarGallery images={car.images} title={fullTitle} />
+          {/* Viewer Switcher: Photo Gallery vs 360° View */}
+          <div id="viewer" className="scroll-mt-20 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex rounded-[12px] border border-[#CBD5E1]/80 bg-white/80 p-1 backdrop-blur-md">
+                <button
+                  type="button"
+                  onClick={() => setViewerMode('gallery')}
+                  className={`inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    viewerMode === 'gallery'
+                      ? 'bg-[#2563EB] text-white shadow-sm'
+                      : 'text-[#475569] hover:text-[#123B70]'
+                  }`}
+                >
+                  <Images className="h-3.5 w-3.5" />
+                  <span>Photo Gallery</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewerMode('360')}
+                  className={`inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    viewerMode === '360'
+                      ? 'bg-[#2563EB] text-white shadow-sm'
+                      : 'text-[#475569] hover:text-[#123B70]'
+                  }`}
+                >
+                  <Rotate3d className="h-3.5 w-3.5" />
+                  <span>Explore 360° View</span>
+                </button>
+              </div>
+              <Link
+                to="/my-test-drives"
+                className="text-xs font-semibold text-[#2563EB] hover:underline"
+              >
+                My Test Drive Requests
+              </Link>
+            </div>
+
+            {viewerMode === '360' ? (
+              <Car360Viewer car={car} />
+            ) : (
+              <CarGallery images={car.images} title={fullTitle} />
+            )}
+          </div>
 
           {/* Header Summary (Mobile/Tablet) */}
           <div className="glass-card p-6 lg:hidden">
@@ -226,6 +350,26 @@ export default function CarDetails() {
           <ContactSeller car={car} />
         </aside>
       </div>
+
+      {/* Inspection Report Section */}
+      <section id="inspection" className="mt-12 scroll-mt-20">
+        <InspectionReport car={car} />
+      </section>
+
+      {/* EMI Calculator Section */}
+      <section id="emi-calculator" className="mt-12 scroll-mt-20">
+        <EMICalculator
+          initialPrice={car.price}
+          title={`EMI Calculator — ${car.brand} ${car.model}`}
+          subtitle="Pre-filled with this vehicle’s sample price. Adjust down payment, interest rate, or tenure below."
+          compact
+        />
+      </section>
+
+      {/* Test Drive Booking Section */}
+      <section id="test-drive" className="mt-12 scroll-mt-20">
+        <TestDriveForm car={car} onBook={handleBookTestDrive} />
+      </section>
 
       {/* Similar Cars */}
       {similarCars.length > 0 ? (

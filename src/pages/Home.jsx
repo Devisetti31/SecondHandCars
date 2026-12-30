@@ -8,12 +8,66 @@ import {
   MessageCircle,
   GitCompareArrows,
   Star,
+  Calculator,
+  Tag,
+  CalendarDays,
+  ClipboardCheck,
+  Rotate3d,
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import CarGrid from '../components/CarGrid';
 import BrandMark from '../components/BrandMark';
 import HeroSection from '../components/HeroSection';
+import FeatureCard from '../components/common/FeatureCard';
 import { BUDGET_RANGES } from '../utils/carFilters';
+
+const MARKETPLACE_FEATURES = [
+  {
+    icon: Calculator,
+    title: 'Calculate Your EMI',
+    description:
+      'Estimate monthly payments with interactive sliders for down payment, interest rate, and tenure.',
+    cta: 'Open Calculator',
+    to: '/emi-calculator',
+    accent: 'navy',
+  },
+  {
+    icon: Tag,
+    title: 'Sell Your Car',
+    description:
+      'Post your vehicle details, upload required angle photos, and manage drafts locally in your browser.',
+    cta: 'List Your Car',
+    to: '/sell-car',
+    accent: 'blue',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Book a Test Drive',
+    description:
+      'Pick a car, choose your preferred date and time slot, and track your saved demo requests.',
+    cta: 'Book on Any Car',
+    to: '/cars/am-105#test-drive',
+    accent: 'blue',
+  },
+  {
+    icon: ClipboardCheck,
+    title: 'Check Car Inspection',
+    description:
+      'Review a 10-category sample inspection report with status indicators and printable PDF output.',
+    cta: 'View Sample Report',
+    to: '/cars/am-105#inspection',
+    accent: 'navy',
+  },
+  {
+    icon: Rotate3d,
+    title: 'Explore Cars in 360°',
+    description:
+      'Launch our interactive 360° vehicle viewer on car detail pages with photo gallery fallback.',
+    cta: 'Explore Viewer',
+    to: '/cars/am-105#viewer',
+    accent: 'blue',
+  },
+];
 
 const CATEGORIES = [
   { name: 'Hatchback', subtitle: 'Agile city commuters' },
@@ -110,6 +164,25 @@ export default function Home() {
     <div className="pb-6">
       {/* Hero Section */}
       <HeroSection />
+
+      {/* Everything You Need to Buy or Sell Your Car */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#123B70] sm:text-3xl">
+            Everything You Need to Buy or Sell Your Car
+          </h2>
+          <p className="mt-1 text-sm text-[#64748B]">
+            Five built-in tools to calculate financing, list a car, request a test drive, inspect
+            conditions, and explore vehicles.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {MARKETPLACE_FEATURES.map((feature) => (
+            <FeatureCard key={feature.title} {...feature} />
+          ))}
+        </div>
+      </section>
 
       {/* Featured Cars */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">

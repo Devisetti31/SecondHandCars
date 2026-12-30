@@ -16,6 +16,9 @@ const Wishlist = lazy(() => import('./pages/Wishlist'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const EMICalculatorPage = lazy(() => import('./pages/EMICalculatorPage'));
+const SellCarPage = lazy(() => import('./pages/SellCarPage'));
+const MyTestDriveRequests = lazy(() => import('./pages/MyTestDriveRequests'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 
 function PageFallback() {
@@ -66,6 +69,9 @@ export default function App() {
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/emi-calculator" element={<EMICalculatorPage />} />
+                <Route path="/sell-car" element={<SellCarPage />} />
+                <Route path="/my-test-drives" element={<MyTestDriveRequests />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

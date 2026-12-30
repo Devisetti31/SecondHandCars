@@ -5,6 +5,8 @@ import { useWishlist } from '../hooks/useWishlist';
 import { useCompare } from '../hooks/useCompare';
 import { useRecentlyViewed } from '../hooks/useRecentlyViewed';
 import { useCart } from '../hooks/useCart';
+import { useSellListings } from '../hooks/useSellListings';
+import { useTestDriveRequests } from '../hooks/useTestDriveRequests';
 
 const MarketplaceContext = createContext(null);
 
@@ -13,6 +15,8 @@ export function MarketplaceProvider({ children }) {
   const compare = useCompare();
   const recent = useRecentlyViewed();
   const cart = useCart();
+  const sell = useSellListings();
+  const testDrive = useTestDriveRequests();
   const [cartOpen, setCartOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
 
@@ -124,6 +128,8 @@ export function MarketplaceProvider({ children }) {
       ...cart,
       cartCars,
       cartTotal,
+      ...sell,
+      ...testDrive,
       cartOpen,
       openCart,
       closeCart,
@@ -145,6 +151,8 @@ export function MarketplaceProvider({ children }) {
       cart,
       cartCars,
       cartTotal,
+      sell,
+      testDrive,
       cartOpen,
       openCart,
       closeCart,
