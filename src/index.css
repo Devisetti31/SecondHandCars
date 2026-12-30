@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #123B70;
+  --secondary: #2563EB;
+  --primary-hover: #1D4ED8;
+  --accent: #60A5FA;
+
+  --silver: #94A3B8;
+  --silver-light: #CBD5E1;
+  --border: #E2E8F0;
+
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --section-bg: #F1F5F9;
+
+  --text-primary: #172033;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-white: #FFFFFF;
+
+  --success: #16A34A;
+  --error: #DC2626;
+  --warning: #F59E0B;
+  --info: #0EA5E9;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(18, 59, 112, 0.10);
+
+  --card-radius: 16px;
+  --button-radius: 10px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--background);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(96, 165, 250, 0.16) 0px, transparent 52%),
+      radial-gradient(at 100% 10%, rgba(148, 163, 184, 0.18) 0px, transparent 48%),
+      radial-gradient(at 80% 85%, rgba(37, 99, 235, 0.10) 0px, transparent 50%);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--secondary);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card-hover {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(203, 213, 225, 0.72);
+    border-radius: var(--card-radius);
+    box-shadow: var(--glass-shadow);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card-hover:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(37, 99, 235, 0.42);
+    box-shadow: 0 14px 36px rgba(18, 59, 112, 0.15);
+  }
+
+  .glass-navbar {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(203, 213, 225, 0.65);
+    box-shadow: 0 4px 24px rgba(18, 59, 112, 0.08);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--silver-light);
+    border-radius: var(--button-radius);
+    color: var(--text-primary);
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--secondary);
+    color: var(--text-white);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 8px 22px rgba(29, 78, 216, 0.3);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--section-bg);
+    color: var(--primary);
+    border: 1px solid var(--silver-light);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--surface);
+    border-color: var(--secondary);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.55);
+    color: var(--secondary);
+    border: 1px solid var(--secondary);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-outline:hover {
+    background-color: rgba(37, 99, 235, 0.08);
+  }
+
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--error);
+    color: var(--text-white);
+    border-radius: var(--button-radius);
+    font-weight: 600;
+    transition: filter 180ms ease;
+  }
+
+  .btn-danger:hover {
+    filter: brightness(0.92);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.thin-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: var(--section-bg);
+  border-radius: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--silver-light);
+  border-radius: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--silver);
+}
+
+/* 3D Pearl White Sedan Hero Styles */
+.hero-canvas {
+  background:
+    radial-gradient(62% 58% at 72% 46%, rgba(96, 165, 250, 0.2) 0%, rgba(37, 99, 235, 0.06) 46%, transparent 74%),
+    radial-gradient(48% 52% at 14% 20%, rgba(255, 255, 255, 0.92) 0%, transparent 70%),
+    linear-gradient(155deg, #f8fafc 0%, #eef3f9 48%, #e8eef6 100%);
+}
+
+.hero-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 75% at 62% 50%, rgba(0, 0, 0, 0.55) 0%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 62% 50%, rgba(0, 0, 0, 0.55) 0%, transparent 80%);
+}
+
+.hero-car-mask {
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 52%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 52%, #000 66%, transparent 100%);
+}
+
+.hero-info-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -8px rgba(18, 59, 112, 0.14);
+}
+
+@keyframes heroCarEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFloatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes heroGlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-10px, 8px, 0) scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+.hero-car-stage {
+  animation:
+    heroCarEntrance 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    heroFloatGentle 7s ease-in-out 650ms infinite;
+}
+
+.hero-glow-orb {
+  animation: heroGlowDrift 11s ease-in-out infinite;
+}
+
+.hero-info-float {
+  animation: heroFloatGentle 6s ease-in-out infinite;
+}
+
+.hero-info-float-delayed {
+  animation: heroFloatGentle 6.8s ease-in-out 1.4s infinite;
+}
+
+.hero-info-float-slow {
+  animation: heroFloatGentle 7.5s ease-in-out 0.7s infinite;
+}
+

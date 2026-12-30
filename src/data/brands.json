@@ -1,0 +1,14 @@
+[
+  { "id": "maruti-suzuki", "name": "Maruti Suzuki", "short": "MS", "origin": "India / Japan", "tagline": "Reliable efficiency for everyday drives" },
+  { "id": "hyundai", "name": "Hyundai", "short": "HY", "origin": "South Korea", "tagline": "Feature-rich hatchbacks, sedans, and SUVs" },
+  { "id": "tata", "name": "Tata", "short": "TT", "origin": "India", "tagline": "Safety-first engineering and electric mobility" },
+  { "id": "honda", "name": "Honda", "short": "HD", "origin": "Japan", "tagline": "Refined petrol engines and lasting comfort" },
+  { "id": "toyota", "name": "Toyota", "short": "TY", "origin": "Japan", "tagline": "Long-term durability and strong resale value" },
+  { "id": "kia", "name": "Kia", "short": "KA", "origin": "South Korea", "tagline": "Modern design with connected cabin technology" },
+  { "id": "mahindra", "name": "Mahindra", "short": "MH", "origin": "India", "tagline": "Capability-built SUVs for Indian highways" },
+  { "id": "volkswagen", "name": "Volkswagen", "short": "VW", "origin": "Germany", "tagline": "Solid European build and composed handling" },
+  { "id": "skoda", "name": "Skoda", "short": "SK", "origin": "Czech Republic", "tagline": "Practical luxury with spirited turbo power" },
+  { "id": "bmw", "name": "BMW", "short": "BM", "origin": "Germany", "tagline": "Driver-focused engineering and refined cabins" },
+  { "id": "mercedes-benz", "name": "Mercedes-Benz", "short": "MB", "origin": "Germany", "tagline": "Executive comfort and flagship craftsmanship" },
+  { "id": "audi", "name": "Audi", "short": "AU", "origin": "Germany", "tagline": "Understated luxury and poised quattro stability" }
+]

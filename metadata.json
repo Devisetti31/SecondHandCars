@@ -1,0 +1,6 @@
+{
+  "name": "AutoMarket",
+  "description": "Pre-owned cars marketplace to explore, filter, compare, save, and enquire directly with sellers via phone or WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
